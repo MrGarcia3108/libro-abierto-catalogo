@@ -46,3 +46,43 @@ La busqueda por autor siempre recorre el catalogo completo porque un autor puede
 | 2 | 1 | La voragine | No | 2 |
 | 3 | 2 | El olvido que seremos | No | 3 |
 | 4 | 3 | Delirio | Si | 4 |
+
+## MiniReto 3: Buscar en orden
+
+### Traza
+
+ISBN buscado: 9789587047462
+
+| Paso | Inicio | Fin | Medio | ISBN | Accion |
+|---:|---:|---:|---:|---|---|
+| 1 | 0 | 7 | 3 | 9789584295125 | inicio = 4 |
+| 2 | 4 | 7 | 5 | 9789587434477 | fin = 4 |
+| 3 | 4 | 4 | 4 | 9789587047462 | Encontrado |
+
+### Traza ISBN inexistente
+
+ISBN buscado: 9999999999999.
+
+| Paso | Inicio | Fin | Medio | ISBN comparado | Accion |
+|---:|---:|---:|---:|---|---|
+| 1 | 0 | 7 | 3 | 9789584295125 | inicio = 4 |
+| 2 | 4 | 7 | 5 | 9789587434477 | inicio = 6 |
+| 3 | 6 | 7 | 6 | 9789588886121 | inicio = 7 |
+| 4 | 7 | 7 | 7 | 9789588948485 | inicio = 8 |
+
+### Comparacion de busqueda lineal y binaria
+
+| Cantidad de libros | Lineal | Binaria | Maximo teorico binaria |
+|---:|---:|---:|---:|
+| 1000 | 1000 | 10 | 10 |
+| 10000 | 10000 | 14 | 14 |
+| 1000000 | 1000000 | 20 | 20 |
+
+### Binaria sin ordenar
+
+ISBN buscado 9789588886121.
+
+| Catalogo | Resultado | Comparaciones |
+|---|---|---:|
+| Sin ordenar | null | 3 |
+| Ordenado | La voragine | 3 |
