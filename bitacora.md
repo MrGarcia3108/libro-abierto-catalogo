@@ -86,3 +86,26 @@ ISBN buscado 9789588886121.
 |---|---|---:|
 | Sin ordenar | null | 3 |
 | Ordenado | La voragine | 3 |
+
+## MiniReto 4: Libro Abierto v0.1
+
+### Tabla
+
+| Tipo de consulta | Datos ordenados | Algoritmo elegido | Complejidad temporal |
+|---|---|---|---|
+| Titulo | No | Busqueda lineal | O(n) |
+| Autor | No | Busqueda lineal | O(n) |
+| Palabra | No | Busqueda lineal | O(n) |
+| ISBN | Si | Busqueda binaria | O(log n) |
+| Copias de un ISBN | Si | Busqueda binaria y lineal | O(log n + k) |
+
+### Resultados esperados de la prueba
+
+| Concepto | Resultado |
+|---|---:|
+| Libros originales | 10000 |
+| Copias adicionales | 3 |
+| Total de libros | 10003 |
+| Primera posicion del ISBN repetido | 0 |
+| Cantidad de copias incluyendo el original | 4 |
+| Posicion de un ISBN inexistente | -1 |

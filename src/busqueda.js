@@ -13,23 +13,27 @@ function buscarPorTitulo(libros, titulo) {
 function buscarPorAutor(libros, autor) {
     const autorBuscado = autor.trim().toLowerCase();
     const resultados = [];
+    let comparaciones = 0;
     for (let i = 0; i < libros.length; i++) {
+        comparaciones++;
         if (libros[i].autor.trim().toLowerCase() === autorBuscado) {
             resultados.push(libros[i]);
         }
     }
-    return resultados;
+    return { libros: resultados, comparaciones };
 }
 
 function buscarPorPalabra(libros, palabra) {
     const palabraBuscada = palabra.trim().toLowerCase();
     const resultados = [];
+    let comparaciones = 0;
     for (let i = 0; i < libros.length; i++) {
+        comparaciones++;
         if (libros[i].titulo.toLowerCase().includes(palabraBuscada)) {
             resultados.push(libros[i]);
         }
     }
-    return resultados;
+    return { libros: resultados, comparaciones };
 }
 
 function buscarPorIsbn(librosOrdenados, isbn) {
@@ -66,11 +70,38 @@ function buscarPorIsbnRecursivo(librosOrdenados, isbn, inicio = 0, fin = librosO
     if (comparacion < 0) {
         return buscarPorIsbnRecursivo(librosOrdenados, isbn, medio + 1, fin);
     }
-
     return buscarPorIsbnRecursivo(librosOrdenados, isbn, inicio, medio - 1);
 }
 
-module.exports = { buscarPorTitulo, buscarPorAutor, buscarPorPalabra, buscarPorIsbn, buscarPorIsbnRecursivo };
+function primeraPosicionIsbn(librosOrdenados, isbn) {
+    let inicio = 0;
+    let fin = librosOrdenados.length - 1;
+    let posicion = -1;
+    while (inicio <= fin) {
+        const medio = Math.floor((inicio + fin) / 2);
+        const comparacion = librosOrdenados[medio].isbn.localeCompare(isbn);
+        if (comparacion === 0) {
+            posicion = medio;
+            fin = medio - 1;
+        }
+        else if (comparacion < 0) {
+            inicio = medio + 1;
+        }
+        else {
+            fin = medio - 1;
+        }
+    }
+    return posicion;
+}
+
+module.exports = {
+    buscarPorTitulo,
+    buscarPorAutor,
+    buscarPorPalabra,
+    buscarPorIsbn,
+    buscarPorIsbnRecursivo,
+    primeraPosicionIsbn
+};
 
 if (require.main === module) {
     const muestra = require("./muestra.js");
@@ -78,9 +109,9 @@ if (require.main === module) {
     console.log("Busqueda por titulo:");
     console.log(buscarPorTitulo(muestra, "  DELIRIO  "));
     console.log("\nBusqueda por autor:");
-    console.table(buscarPorAutor(muestra, "Gabriel García Márquez"));
+    console.table(buscarPorAutor(muestra, "Gabriel García Márquez").libros);
     console.log("\nBusqueda por palabra:");
-    console.table(buscarPorPalabra(muestra, "de"));
+    console.table(buscarPorPalabra(muestra, "de").libros);
     console.log("\nComparaciones de busqueda por titulo:");
 
     const resultados = [];
@@ -98,7 +129,6 @@ if (require.main === module) {
             inexistente: buscarPorTitulo(catalogo, "Libro inexistente").comparaciones
         });
     }
-
     console.table(resultados);
 
     const muestraOrdenada = [...muestra].sort((a, b) => a.isbn.localeCompare(b.isbn));
