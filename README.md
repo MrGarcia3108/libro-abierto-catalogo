@@ -14,6 +14,7 @@ Generar catalogos de libros e implementar algoritmos de busqueda lineal y binari
 
 ## Estructura del proyecto
 
+```text
 libro-abierto-catalogo/
 ├── src/
 │   ├── muestra.js
@@ -23,6 +24,7 @@ libro-abierto-catalogo/
 │   └── catalogo.js
 ├── bitacora.md
 └── README.md
+```
 
 ## Ejecucion
 
@@ -31,3 +33,4 @@ Desde la raiz: node src/catalogo.js
 Para explorar el catalogo: node src/explorar.js
 
 Para ejecutar las pruebas de busqueda: node src/busqueda.js
+
